@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Management Platform | Choolwe Cheelo</title>
+  <meta name="description" content="A multi-tenant school management platform for Zambian schools: a database per school, registers, marks and report cards, mobile-money fees, payroll and an offline teacher app. Built with agentic coding.">
+  <link rel="canonical" href="https://choolwecheelo.vercel.app/project-school-platform.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Choolwe Cheelo">
+  <meta property="og:title" content="School Management Platform | Choolwe Cheelo">
+  <meta property="og:description" content="A multi-tenant school management platform for Zambian schools: a database per school, registers, marks and report cards, mobile-money fees, payroll and an offline teacher app. Built with agentic coding.">
+  <meta property="og:url" content="https://choolwecheelo.vercel.app/project-school-platform.html">
+  <meta property="og:image" content="https://choolwecheelo.vercel.app/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container navbar__container">
+      <a href="index.html" class="navbar__brand">Choolwe Cheelo</a>
+      <button class="navbar__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span class="navbar__toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="navbar__toggle-label">Menu</span>
+      </button>
+      <ul class="navbar__links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="skills.html">Skills &amp; Certifications</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="project-detail__hero">
+      <div class="container">
+        <h1 class="project-detail__title">School Management Platform</h1>
+        <div class="project-detail__meta">
+          <span>2026 &middot; My own product</span>
+          <span>Laravel &middot; PostgreSQL &middot; Vue</span>
+          <span>In development &middot; synthetic data only</span>
+        </div>
+        <p class="project-detail__description">
+          A school management platform for Zambian schools, starting with Seventh-day Adventist primary and secondary schools &mdash; one record per pupil linked to their family and payer, registers and marks a teacher can take on a cheap phone without data, report cards, and fees paid by mobile money straight into each school's own account.
+        </p>
+        <div class="project-detail__buttons">
+          <a href="#summary" class="btn btn--primary">Summary Overview</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="summary">
+      <div class="container container--narrow prose">
+        <h2 class="section__title">Summary Overview</h2>
+        <div class="stat-row">
+          <div><b>30</b><span>modules, from admissions to boarding</span></div>
+          <div><b>1</b><span>database per school, so no school can see another's data</span></div>
+          <div><b>0</b><span>kwacha held by the platform: fees go straight to the school</span></div>
+        </div>
+
+        <h3>The problem</h3>
+        <p>
+          No system on the market is built for how Zambian schools actually run. Fees are paid at the bank or by
+          mobile money and matched to pupils by hand, registers and marks live on paper, and the products that do
+          exist either host data abroad, lack local mobile-money payments, or need a data connection teachers
+          cannot always afford.
+        </p>
+
+        <h3>What it does</h3>
+        <ul class="arrow-list">
+          <li><strong>Pupils and families</strong> &mdash; one record per pupil linked to guardians, households and whoever pays, with admissions, transfers and re-enrolment.</li>
+          <li><strong>Teaching</strong> &mdash; registers, timetables, marks, exams and report cards, with a teacher phone app that keeps working offline and syncs later.</li>
+          <li><strong>Money</strong> &mdash; fees, payment plans, receipts and separate funds such as a building fund or PTA levy, kept in a double-entry ledger; mobile-money payments are matched to the pupil and posted only once the provider confirms them.</li>
+          <li><strong>Staff</strong> &mdash; records, contracts, leave, appraisal, payroll inputs, payslips and recruitment.</li>
+          <li><strong>Families and the public</strong> &mdash; family pages, notices and messages, meeting evenings, and each school's own public website.</li>
+          <li><strong>Optional modules</strong> &mdash; boarding and clinic, transport, library, alumni, ID cards and timetabling, switched on per school.</li>
+        </ul>
+
+        <h3>Decisions it is built on</h3>
+        <ul class="arrow-list">
+          <li><strong>The platform never holds a school's money.</strong> Each school collects into its own account; the platform only records and reconciles.</li>
+          <li><strong>A payment callback is a hint, not proof.</strong> The provider is asked to confirm before anything is posted, and a receipt goes out exactly once.</li>
+          <li><strong>Published marks and receipts are never edited.</strong> A correction is a new revision or a reversal, so the record always shows what happened.</li>
+          <li><strong>Sensitive records are sealed.</strong> Health, safeguarding and discipline records are encrypted, kept apart and audited on every read.</li>
+        </ul>
+
+        <h3>How it was built</h3>
+        <ul class="arrow-list">
+          <li>Planned first: a written brief, a twelve-document specification pack and a decision log, before any code.</li>
+          <li>Built with AI coding agents working in parallel, one module each in its own workspace, with every change gated on the full test suite, cross-school isolation tests and an accessibility sweep.</li>
+          <li>Laravel 13 with PostgreSQL 16 on the server and a Vue 3 offline phone app for teachers.</li>
+        </ul>
+
+        <h3>Status</h3>
+        <p>
+          Built and tested on synthetic data only &mdash; no real school or child's data is in any environment. It goes live
+          when a pilot school commits. The code is private, so there is no public demo yet.
+        </p>
+
+        <div style="margin-top: 3rem;">
+          <a href="projects.html" class="btn btn--secondary">&larr; All Projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__container">
+      <p class="footer__copyright">&copy; Built by Choolwe Cheelo 2026</p>
+      <ul class="footer__social">
+        <li><a href="https://github.com/CCheelo" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/choolwe-cheelo" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:choolwecheelo22@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="js/main.js" defer></script>
+  <script src="js/chat.js" defer></script>
+</body>
+</html>
