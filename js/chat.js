@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    "Chat with me" — a scripted bot that answers as Choolwe.
-   Same design as the deterministic bank chatbot he built: no LLM,
+   A scripted, deterministic customer-chatbot design: no LLM,
    no server, nothing stored. Personal data is masked before
    anything else touches a message.
    How a message is answered:

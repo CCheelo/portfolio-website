@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Customer Chatbot | Choolwe Cheelo</title>
-  <meta name="description" content="A deterministic customer chatbot for a bank: 28 intents, fraud, complaint and lead flows, automatic masking of personal data, Jira hand-off and an analytics dashboard. Try a demo on this site.">
+  <meta name="description" content="A scripted, privacy-first customer chatbot: intent matching with a confidence threshold, personal-data masking, follow-up memory and guided flows. It runs live on this site as "Chat with me".">
   <link rel="canonical" href="https://choolwecheelo.vercel.app/project-chatbot.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Choolwe Cheelo">
   <meta property="og:title" content="Customer Chatbot | Choolwe Cheelo">
-  <meta property="og:description" content="A deterministic customer chatbot for a bank: 28 intents, fraud, complaint and lead flows, automatic masking of personal data, Jira hand-off and an analytics dashboard. Try a demo on this site.">
+  <meta property="og:description" content="A scripted, privacy-first customer chatbot: intent matching with a confidence threshold, personal-data masking, follow-up memory and guided flows. It runs live on this site as "Chat with me".">
   <meta property="og:url" content="https://choolwecheelo.vercel.app/project-chatbot.html">
   <meta property="og:image" content="https://choolwecheelo.vercel.app/assets/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -44,16 +44,16 @@
       <div class="container">
         <h1 class="project-detail__title">Customer Chatbot</h1>
         <div class="project-detail__meta">
-          <span>2026 &middot; AB Bank Zambia</span>
-          <span>Python &middot; FastAPI</span>
-          <span>In development</span>
+          <span>2026 &middot; Personal project</span>
+          <span>JavaScript &middot; no generative AI</span>
+          <span>Live on this site</span>
         </div>
         <p class="project-detail__description">
-          The bank's customer chatbot: informational, lead-generating and complaint-routing &mdash; with fraud, complaint and lead flows, automatic masking of personal data, Jira hand-off to the contact centre, and a staff analytics dashboard tracking traffic, understanding, ticket speed and leads.
+          A scripted, privacy-first customer chatbot: intent matching with a confidence threshold, personal-data masking, follow-up memory and guided flows. It runs live on this site as &ldquo;Chat with me&rdquo;.
         </p>
 
         <div class="project-detail__buttons">
-          <a href="#" class="btn btn--primary" data-open-chat>Try the demo chatbot</a>
+          <a href="#" class="btn btn--primary" data-open-chat>Try the chatbot</a>
           <a href="#summary" class="btn btn--secondary">Summary Overview</a>
         </div>
       </div>
@@ -62,45 +62,32 @@
     <section class="section" id="summary">
       <div class="container container--narrow prose">
         <h2 class="section__title">Summary Overview</h2>
-        <div class="callout">This system belongs to AB Bank Zambia, so it is described here in words only &mdash;
-          no code, screenshots or data from the bank are published.</div>
         <p>
-          The <strong>&ldquo;Chat with me&rdquo;</strong> button at the bottom of every page is the same design pointed at
-          my portfolio instead of the bank: hundreds of answers written in my own voice, over 3,000 ways of phrasing small talk, a confidence threshold,
-          follow-up memory (&ldquo;tell me more&rdquo;, &ldquo;what tech did you use?&rdquo;), and personal data masked before
-          anything else touches the message. No generative AI, nothing stored.
+          The <strong>&ldquo;Chat with me&rdquo;</strong> button at the bottom of every page is this chatbot: hundreds of answers
+          written in my own voice, over 3,000 ways of phrasing small talk, a confidence threshold, follow-up memory
+          (&ldquo;tell me more&rdquo;, &ldquo;what tech did you use?&rdquo;), and personal data masked before anything else touches
+          the message. No generative AI, nothing stored. I designed it as a pattern for customer-service bots, where a wrong
+          or invented answer costs more than an honest &ldquo;I&rsquo;m not sure&rdquo;.
         </p>
 
         <h3>Design principles</h3>
         <ul class="arrow-list">
-          <li><strong>Not transactional and no account access</strong> &mdash; it informs, captures leads and routes complaints.</li>
-          <li><strong>No generative AI in version 1.</strong> Every answer is pre-written and approved; messages are matched to one of 28 intents, and below a confidence threshold the bot says so and offers options rather than guessing.</li>
-          <li><strong>Personal data is masked first</strong> &mdash; before matching, logging or storage.</li>
-          <li><strong>Kill switches</strong> turn off free text, a channel or the hand-off live, with no redeploy.</li>
+          <li><strong>No generative AI.</strong> Every answer is written in advance; a message is matched to a topic, and below a confidence threshold the bot says so and offers options rather than guessing.</li>
+          <li><strong>Personal data is masked first</strong> &mdash; anything that looks like an email address or phone number is hidden before matching.</li>
+          <li><strong>Nothing is stored</strong> &mdash; the conversation lives in the visitor&rsquo;s browser and is gone when they leave.</li>
         </ul>
 
         <h3>How a message is handled</h3>
         <ol class="steps-list">
-          <li><strong>Guards</strong> &mdash; detect and mask personal data, scan for urgent keywords such as fraud, cap input length, filter abuse.</li>
-          <li><strong>Flows</strong> &mdash; fraud, complaint, lead and branch-locator conversations run as small state machines.</li>
-          <li><strong>Matcher</strong> &mdash; character n-gram and fuzzy scoring picks the intent, with confidence thresholds.</li>
-          <li><strong>Response</strong> &mdash; the approved answer plus follow-up buttons.</li>
-          <li><strong>Hand-off</strong> &mdash; fraud, complaints and call-backs become tickets pushed to the contact centre's Jira, with the masked transcript.</li>
+          <li><strong>Guards</strong> &mdash; mask personal data, cap input length, handle empty or abusive input.</li>
+          <li><strong>Context</strong> &mdash; follow-ups such as &ldquo;tell me more&rdquo; or &ldquo;what tech?&rdquo; are read against the last topic.</li>
+          <li><strong>Matcher</strong> &mdash; character-trigram and fuzzy scoring picks the topic or project, with a confidence threshold.</li>
+          <li><strong>Response</strong> &mdash; the written answer plus suggested follow-up buttons; below the threshold, an honest fallback with options.</li>
         </ol>
         <figure class="figure">
-          <img src="assets/images/project-chatbot.svg" alt="Illustration: a chat window with masked personal data, intent confidence bars and a ticket handed to the contact centre" loading="lazy">
+          <img src="assets/images/project-chatbot.svg" alt="Illustration: a chat window with masked personal data and intent confidence bars" loading="lazy">
           <figcaption>Illustration only.</figcaption>
         </figure>
-
-        <h3>Quality and operations</h3>
-        <ul class="arrow-list">
-          <li>A regression suite covers phrase coverage, dead ends, personal-data masking and red-team inputs; content edits are deploys and must pass it.</li>
-          <li>A staff analytics dashboard tracks traffic, how often the bot understood, ticket speed and leads.</li>
-          <li>Website first, with WhatsApp and Messenger adapters built around the same core.</li>
-        </ul>
-
-        <h3>Status</h3>
-        <p>In development, with all answer content in legal review before launch.</p>
 
         <h3>Credits for the site bot</h3>
         <p style="font-size:.9rem">The site bot recognises small talk using phrasings from two open datasets &mdash; the answers are all written for this site:
