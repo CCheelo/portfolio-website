@@ -1844,6 +1844,17 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* ---- Resume: award ---- */
+.award { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; align-items: center; margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid rgba(0,0,0,0.08); }
+.award__eyebrow { color: var(--color-accent); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.4rem; }
+.award__title { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.award__text p:last-child { color: var(--color-text-secondary, #555); line-height: 1.7; }
+.award__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.award__photo { margin: 0; border-radius: 10px; overflow: hidden; }
+.award__photo--wide { grid-column: 1 / -1; }
+.award__photo img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3 / 2; }
+@media (max-width: 768px) { .award { grid-template-columns: 1fr; } }
+
 @media (max-width: 768px) {
   :root {
     --section-py: 2.75rem;
